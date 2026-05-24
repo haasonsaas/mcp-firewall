@@ -9,7 +9,7 @@ BAZEL_REMOTE_CONFIG ?= remote-gcp-dev
 BAZEL_RBE_SMOKE_TARGETS ?= //cmd/mcp-firewall:mcp-firewall //internal/firewall:firewall_test
 BAZEL_CI_REMOTE_DOWNLOAD_FLAGS ?= --remote_download_outputs=minimal
 
-.PHONY: bazel-check bazel-format bazel-gazelle bazel-mod-tidy bazel-rbe-smoke bazel-test bazel-test-remote build check diff-check fmt fmt-check test vet
+.PHONY: bazel-check bazel-format bazel-gazelle bazel-mod-tidy bazel-rbe-smoke bazel-test bazel-test-remote build check diff-check fmt fmt-check mcp-inspect test vet
 
 build:
 	mkdir -p $(BUILD_DIR)
@@ -31,6 +31,10 @@ diff-check:
 	git diff --check
 
 check: fmt-check diff-check build test vet
+
+mcp-inspect:
+	npx -y @modelcontextprotocol/inspector@0.15.0 --cli $(GO) run ./cmd/mcp-firewall --policy testdata/mcp-inspector-policy.yaml -- node testdata/mcp-fixture-server.mjs --method tools/list
+	npx -y @modelcontextprotocol/inspector@0.15.0 --cli $(GO) run ./cmd/mcp-firewall --policy testdata/mcp-inspector-policy.yaml -- node testdata/mcp-fixture-server.mjs --method tools/call --tool-name fixture.echo --tool-arg message=hello
 
 bazel-mod-tidy:
 	$(BAZEL) mod tidy
