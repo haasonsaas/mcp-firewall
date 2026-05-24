@@ -1,0 +1,18 @@
+methods:
+  allow:
+    - initialize
+    - notifications/initialized
+    - tools/list
+    - tools/call
+
+tools:
+  allow:
+    - fixture.echo
+
+resources:
+  allow_schemes:
+    - file
+    - local
+
+prompts:
+  allow: []
